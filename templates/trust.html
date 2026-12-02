@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trust Center — TONA</title>
+  <meta name="description" content="TONA Trust Center: fiduciary standards, regulatory standing, compliance, and secure document access for trustee services.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/trust.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-reveal>
+    <div class="shell header-inner">
+      <a class="brand" href="{{ url_for('trust') }}" aria-label="TONA Trust Center home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-word">TONA</span>
+      </a>
+      <nav class="primary-nav" aria-label="Trust Center">
+        <a href="#fiduciary">Fiduciary</a>
+        <a href="#regulation">Regulation</a>
+        <a href="#compliance">Compliance</a>
+        <a href="#protection">Protection</a>
+        <a href="#security">Security</a>
+        <a href="#request" class="nav-cta">Request access</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" hidden>
+      <a href="#fiduciary">Fiduciary</a>
+      <a href="#regulation">Regulation</a>
+      <a href="#compliance">Compliance</a>
+      <a href="#protection">Protection</a>
+      <a href="#security">Security</a>
+      <a href="#request">Request access</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-brand">
+      <div class="hero-media" role="img" aria-label="Quiet institutional corridor with soft natural light"></div>
+      <div class="hero-veil"></div>
+      <div class="shell hero-content">
+        <p class="hero-kicker" data-reveal>Trust Center</p>
+        <h1 id="hero-brand" class="hero-brand" data-reveal>TONA</h1>
+        <p class="hero-lede" data-reveal>
+          Fiduciary care you can verify — standards, safeguards, and evidence gathered in one place.
+        </p>
+        <div class="hero-actions" data-reveal>
+          <a class="btn btn-primary" href="#request">Request secure access</a>
+          <a class="btn btn-ghost" href="#fiduciary">Explore our standards</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-fiduciary" id="fiduciary" aria-labelledby="fiduciary-title">
+      <div class="shell section-grid">
+        <div class="section-intro" data-reveal>
+          <p class="eyebrow">Fiduciary standard</p>
+          <h2 id="fiduciary-title">Your interests sit above ours. Always.</h2>
+          <p class="supporting">
+            As a professional trustee, TONA exercises authority only within the trust instrument —
+            with loyalty, prudence, and clear documentation at every material step.
+          </p>
+        </div>
+        <ul class="duty-list" data-reveal>
+          <li>
+            <h3>Duty of loyalty</h3>
+            <p>We act solely for beneficiaries and the purposes of the trust, free from competing incentives.</p>
+          </li>
+          <li>
+            <h3>Duty of care</h3>
+            <p>Decisions are made with diligence, professional judgment, and advice when expertise is required.</p>
+          </li>
+          <li>
+            <h3>Authority with discipline</h3>
+            <p>We operate only within powers granted by the deed, court order, or engagement — never beyond.</p>
+          </li>
+          <li>
+            <h3>Transparent accounting</h3>
+            <p>Transactions, distributions, and material decisions are recorded so stakeholders can follow the trail.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-regulation" id="regulation" aria-labelledby="regulation-title">
+      <div class="shell">
+        <div class="section-intro narrow" data-reveal>
+          <p class="eyebrow">Regulatory standing</p>
+          <h2 id="regulation-title">Governed for the long term</h2>
+          <p class="supporting">
+            Trust business demands regulated conduct, fit-and-proper leadership, and controls
+            matched to the nature and complexity of each engagement.
+          </p>
+        </div>
+        <div class="regulation-panel" data-reveal>
+          <div class="regulation-copy">
+            <h3>Independent trustee posture</h3>
+            <p>
+              TONA is structured to put client interests first — with clear governance,
+              conflict management, and continuity planning so fiduciary care does not depend
+              on any single individual.
+            </p>
+            <ul class="check-list">
+              <li>Defined policies for engagement acceptance and ongoing review</li>
+              <li>Segregation of client assets from operating funds</li>
+              <li>Succession and business-continuity arrangements for uninterrupted service</li>
+              <li>Leadership accountable to professional and regulatory standards</li>
+            </ul>
+          </div>
+          <aside class="licence-note" aria-label="Licensing note">
+            <p class="licence-label">Jurisdiction focus</p>
+            <p class="licence-body">
+              Trust company activity in Singapore is licensed and supervised under the Trust Companies Act,
+              administered by the Monetary Authority of Singapore. TONA’s Trust Center is designed so
+              licensing details, examination posture, and control evidence can be verified here as they are finalized.
+            </p>
+            <p class="licence-meta">Placeholder for licence number · Update when confirmed</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-compliance" id="compliance" aria-labelledby="compliance-title">
+      <div class="shell">
+        <div class="section-intro narrow" data-reveal>
+          <p class="eyebrow">Compliance</p>
+          <h2 id="compliance-title">Diligence that protects the structure</h2>
+          <p class="supporting">
+            We conduct trust business with honesty and integrity — including AML/CFT controls,
+            identity verification, and ongoing monitoring proportionate to risk.
+          </p>
+        </div>
+        <div class="compliance-rows" data-reveal>
+          <article>
+            <h3>Know your parties</h3>
+            <p>Identity, authority, and beneficial ownership checks at onboarding and when circumstances change.</p>
+          </article>
+          <article>
+            <h3>Source of funds &amp; wealth</h3>
+            <p>We obtain satisfactory evidence of origin before accepting contributions or material transfers.</p>
+          </article>
+          <article>
+            <h3>Sanctions &amp; screening</h3>
+            <p>Watchlist screening at intake and on an ongoing basis across relevant parties.</p>
+          </article>
+          <article>
+            <h3>Right to decline</h3>
+            <p>Where information is incomplete or risk cannot be mitigated, we may refuse or pause an engagement.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-protection" id="protection" aria-labelledby="protection-title">
+      <div class="shell protection-layout">
+        <div class="section-intro" data-reveal>
+          <p class="eyebrow">Client asset protection</p>
+          <h2 id="protection-title">Held apart. Accounted for. Continuable.</h2>
+          <p class="supporting">
+            Fiduciary assets are never treated as firm capital. Reporting, approvals, and continuity
+            plans keep stewardship durable across people and time.
+          </p>
+        </div>
+        <ol class="protection-steps" data-reveal>
+          <li>
+            <span class="step-index">01</span>
+            <div>
+              <h3>Segregated holdings</h3>
+              <p>Client trust assets remain distinct from TONA operating funds and from other clients’ estates.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-index">02</span>
+            <div>
+              <h3>Decision audit trail</h3>
+              <p>Distributions, investment directions, and material judgments are logged with who approved and why.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-index">03</span>
+            <div>
+              <h3>Continuity of trusteeship</h3>
+              <p>Documented handover paths and operational playbooks reduce disruption if personnel change.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-security" id="security" aria-labelledby="security-title">
+      <div class="shell">
+        <div class="section-intro narrow" data-reveal>
+          <p class="eyebrow">Security &amp; privacy</p>
+          <h2 id="security-title">Confidentiality is part of the duty</h2>
+          <p class="supporting">
+            Trust administration involves highly sensitive personal and financial information.
+            Access is role-based, encrypted in transit, and disclosed only as authorized by law or the governing document.
+          </p>
+        </div>
+        <div class="security-grid" data-reveal>
+          <div>
+            <h3>Encryption &amp; isolation</h3>
+            <p>TLS for data in transit; encrypted storage for documents and records; production separated from test environments.</p>
+          </div>
+          <div>
+            <h3>Need-to-know access</h3>
+            <p>Settlors, beneficiaries, advisors, and counsel see only what their role permits — re-checked on every request.</p>
+          </div>
+          <div>
+            <h3>Monitoring &amp; recovery</h3>
+            <p>Continuous alerting, peer-reviewed changes, automated backups, and tested restoration objectives.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-library" id="library" aria-labelledby="library-title">
+      <div class="shell">
+        <div class="section-intro narrow" data-reveal>
+          <p class="eyebrow">Evidence library</p>
+          <h2 id="library-title">Verify in minutes, not weeks</h2>
+          <p class="supporting">
+            Public summaries stay open. Sensitive reports are available under NDA through the secure request form below.
+          </p>
+        </div>
+        <div class="library-grid" data-reveal>
+          <article class="doc-item">
+            <p class="doc-status">Public</p>
+            <h3>Fiduciary principles</h3>
+            <p>Plain-language duties, conflicts policy overview, and communication standards.</p>
+          </article>
+          <article class="doc-item">
+            <p class="doc-status">Public</p>
+            <h3>Privacy notice</h3>
+            <p>How personal data is collected, used, retained, and how rights requests are handled.</p>
+          </article>
+          <article class="doc-item locked">
+            <p class="doc-status">NDA</p>
+            <h3>SOC / assurance reports</h3>
+            <p>Independent control reports for security and financial reporting relevance.</p>
+          </article>
+          <article class="doc-item locked">
+            <p class="doc-status">NDA</p>
+            <h3>Fee schedule &amp; engagement pack</h3>
+            <p>Detailed trustee and administration fee terms for qualified prospects and counsel.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-request" id="request" aria-labelledby="request-title">
+      <div class="shell request-layout">
+        <div class="request-intro" data-reveal>
+          <p class="eyebrow">Secure access</p>
+          <h2 id="request-title">Request documents</h2>
+          <p class="supporting">
+            Tell us who you are and what you need. We review business-email requests and aim to respond within one business day.
+          </p>
+          <ul class="request-promises">
+            <li>Work email preferred for sensitive artifacts</li>
+            <li>Time-bound access links after approval</li>
+            <li>No sales call required to start a review</li>
+          </ul>
+        </div>
+
+        <div class="request-panel" data-reveal>
+          <div class="form-progress" aria-hidden="true">
+            <div class="form-progress-bar" id="form-progress-bar"></div>
+          </div>
+          <ol class="form-steps" aria-label="Form progress">
+            <li class="is-active" data-step-indicator="1"><span>1</span> Identity</li>
+            <li data-step-indicator="2"><span>2</span> Request</li>
+            <li data-step-indicator="3"><span>3</span> Confirm</li>
+          </ol>
+
+          <form id="trust-request-form" class="trust-form" novalidate>
+            <div class="form-step is-active" data-step="1" role="group" aria-labelledby="step1-title">
+              <h3 id="step1-title">Who is requesting?</h3>
+              <div class="field">
+                <label for="full_name">Full name <span class="req">*</span></label>
+                <input id="full_name" name="full_name" type="text" autocomplete="name" required>
+                <p class="field-error" id="full_name-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="email">Work email <span class="req">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+                <p class="field-error" id="email-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="company">Company / firm <span class="req">*</span></label>
+                <input id="company" name="company" type="text" autocomplete="organization" required>
+                <p class="field-error" id="company-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="role">Your role <span class="req">*</span></label>
+                <select id="role" name="role" required>
+                  <option value="">Select a role</option>
+                  <option value="settlor">Settlor / grantor</option>
+                  <option value="beneficiary">Beneficiary</option>
+                  <option value="advisor">Wealth advisor</option>
+                  <option value="counsel">Legal counsel</option>
+                  <option value="compliance">Compliance / risk</option>
+                  <option value="auditor">Auditor</option>
+                  <option value="other">Other</option>
+                </select>
+                <p class="field-error" id="role-error" hidden></p>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn btn-primary" data-next>Continue</button>
+              </div>
+            </div>
+
+            <div class="form-step" data-step="2" role="group" aria-labelledby="step2-title" hidden>
+              <h3 id="step2-title">What do you need?</h3>
+              <fieldset class="doc-fieldset">
+                <legend>Documents requested <span class="req">*</span></legend>
+                <label class="check">
+                  <input type="checkbox" name="documents" value="fiduciary_overview">
+                  <span>Fiduciary principles overview</span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" name="documents" value="privacy_notice">
+                  <span>Privacy notice</span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" name="documents" value="soc_reports">
+                  <span>SOC / assurance reports (NDA)</span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" name="documents" value="fee_schedule">
+                  <span>Fee schedule &amp; engagement pack (NDA)</span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" name="documents" value="aml_summary">
+                  <span>AML / compliance summary</span>
+                </label>
+                <p class="field-error" id="documents-error" hidden></p>
+              </fieldset>
+              <div class="field">
+                <label for="urgency">Timing</label>
+                <select id="urgency" name="urgency">
+                  <option value="standard">Standard — within 1 business day</option>
+                  <option value="deal">Active diligence — priority review</option>
+                  <option value="existing">Existing client / counsel</option>
+                </select>
+              </div>
+              <div class="form-actions split">
+                <button type="button" class="btn btn-ghost" data-back>Back</button>
+                <button type="button" class="btn btn-primary" data-next>Continue</button>
+              </div>
+            </div>
+
+            <div class="form-step" data-step="3" role="group" aria-labelledby="step3-title" hidden>
+              <h3 id="step3-title">Context &amp; consent</h3>
+              <div class="field">
+                <label for="intended_use">Intended use <span class="req">*</span></label>
+                <textarea id="intended_use" name="intended_use" rows="4" maxlength="600" required placeholder="e.g. Counsel diligence for a family trust appointment"></textarea>
+                <p class="field-hint">A short note helps us approve the right materials faster.</p>
+                <p class="field-error" id="intended_use-error" hidden></p>
+              </div>
+              <label class="check consent">
+                <input type="checkbox" name="nda_consent" id="nda_consent" value="yes" required>
+                <span>I agree that NDA-gated materials are confidential and will be used only for the stated diligence purpose. <span class="req">*</span></span>
+              </label>
+              <p class="field-error" id="nda_consent-error" hidden></p>
+              <label class="check consent">
+                <input type="checkbox" name="privacy_consent" id="privacy_consent" value="yes" required>
+                <span>I consent to TONA processing this request under the Trust Center privacy notice. <span class="req">*</span></span>
+              </label>
+              <p class="field-error" id="privacy_consent-error" hidden></p>
+              <div class="form-actions split">
+                <button type="button" class="btn btn-ghost" data-back>Back</button>
+                <button type="submit" class="btn btn-primary" id="submit-request">Request secure access</button>
+              </div>
+              <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+            </div>
+          </form>
+
+          <div class="form-success" id="form-success" hidden>
+            <h3>Request received</h3>
+            <p>
+              Thank you. A confirmation has been logged for
+              <strong id="success-email"></strong>. Our trust office will review and respond within one business day.
+            </p>
+            <button type="button" class="btn btn-ghost" id="reset-form">Send another request</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <p class="footer-brand">TONA</p>
+        <p class="footer-tag">Trustee services · Trust you can inspect</p>
+      </div>
+      <div class="footer-links">
+        <a href="#fiduciary">Standards</a>
+        <a href="#request">Request access</a>
+        <a href="{{ url_for('home') }}">Assistant</a>
+      </div>
+      <p class="footer-note">Illustrative Trust Center for the TONA project. Replace licence and assurance placeholders with final filings before public launch.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/trust.js') }}"></script>
+</body>
+</html>
