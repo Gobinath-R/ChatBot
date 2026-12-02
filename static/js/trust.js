@@ -181,6 +181,20 @@
     return valid;
   }
 
+  form?.querySelectorAll('input[name="documents"]').forEach((input) => {
+    input.addEventListener("change", () => {
+      const fieldset = form.querySelector(".doc-fieldset");
+      const error = document.getElementById("documents-error");
+      if ([...form.querySelectorAll('input[name="documents"]:checked')].length) {
+        fieldset?.classList.remove("is-invalid");
+        if (error) {
+          error.hidden = true;
+          error.textContent = "";
+        }
+      }
+    });
+  });
+
   form?.querySelectorAll("[data-next]").forEach((button) => {
     button.addEventListener("click", () => {
       if (!validateStep(currentStep)) return;
