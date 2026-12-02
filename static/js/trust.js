@@ -146,8 +146,10 @@
         if (error) {
           error.hidden = false;
           error.textContent = "Select at least one document or summary.";
+          error.setAttribute("role", "alert");
         }
         fieldset?.classList.add("is-invalid");
+        fieldset?.scrollIntoView({ behavior: "smooth", block: "nearest" });
         valid = false;
       }
     }
