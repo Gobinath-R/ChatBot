@@ -2,12 +2,21 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, abort, jsonify, render_template, request
+
+from trust_data import get_trust, list_trusts, portfolio_stats
 
 app = Flask(__name__)
 app.static_folder = "static"
 
 REQUESTS_PATH = Path(__file__).resolve().parent / "data" / "trust_requests.jsonl"
+EVENTS_PATH = Path(__file__).resolve().parent / "data" / "trust_events.jsonl"
+
+
+def append_event(event: dict) -> None:
+    EVENTS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with EVENTS_PATH.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(event, ensure_ascii=True) + "\n")
 
 
 @app.route("/")
@@ -17,7 +26,136 @@ def home():
 
 @app.route("/trust")
 def trust():
-    return render_template("trust.html")
+    trusts = list_trusts()
+    stats = portfolio_stats(trusts)
+    distribution_queue = []
+    for item in trusts:
+        for dist in item.get("distributions", []):
+            if dist.get("status") in {"awaiting_approval", "approved"}:
+                distribution_queue.append(
+                    {
+                        "trust_id": item["id"],
+                        "trust_name": item["short_name"],
+                        **dist,
+                    }
+                )
+    return render_template(
+        "desk.html",
+        trusts=trusts,
+        stats=stats,
+        distribution_queue=distribution_queue,
+    )
+
+
+@app.route("/trust/center")
+def trust_center():
+    return render_template("trust_center.html")
+
+
+@app.route("/trust/<trust_id>")
+def trust_workspace(trust_id):
+    trust = get_trust(trust_id)
+    if not trust:
+        abort(404)
+    return render_template("trust_workspace.html", trust=trust)
+
+
+@app.route("/trust/<trust_id>/portal")
+def trust_portal(trust_id):
+    trust = get_trust(trust_id)
+    if not trust:
+        abort(404)
+    return render_template("trust_portal.html", trust=trust)
+
+
+@app.route("/trust/<trust_id>/distributions/<dist_id>/approve", methods=["POST"])
+def approve_distribution(trust_id, dist_id):
+    trust = get_trust(trust_id)
+    if not trust:
+        return jsonify({"error": "Trust not found."}), 404
+
+    target = next((d for d in trust["distributions"] if d["id"] == dist_id), None)
+    if not target:
+        return jsonify({"error": "Distribution not found."}), 404
+    if target.get("status") != "awaiting_approval":
+        return jsonify({"error": "Distribution is not awaiting approval."}), 400
+
+    append_event(
+        {
+            "type": "distribution_approved",
+            "trust_id": trust_id,
+            "distribution_id": dist_id,
+            "amount": target["amount"],
+            "beneficiary": target["beneficiary"],
+            "at": datetime.now(timezone.utc).isoformat(),
+        }
+    )
+    return jsonify(
+        {
+            "ok": True,
+            "message": f"Approved SGD {target['amount']:,.0f} to {target['beneficiary']} and wrote an audit event.",
+        }
+    )
+
+
+@app.route("/trust/<trust_id>/decisions", methods=["POST"])
+def log_decision(trust_id):
+    trust = get_trust(trust_id)
+    if not trust:
+        return jsonify({"error": "Trust not found."}), 404
+
+    payload = request.get_json(silent=True) or {}
+    title = str(payload.get("title", "")).strip()
+    note = str(payload.get("note", "")).strip()
+    if not title or not note:
+        return jsonify({"error": "Title and note are required."}), 400
+
+    append_event(
+        {
+            "type": "decision_logged",
+            "trust_id": trust_id,
+            "title": title,
+            "note": note,
+            "actor": trust["officer"],
+            "at": datetime.now(timezone.utc).isoformat(),
+        }
+    )
+    return jsonify({"ok": True})
+
+
+@app.route("/trust/<trust_id>/portal/request", methods=["POST"])
+def portal_request(trust_id):
+    trust = get_trust(trust_id)
+    if not trust:
+        return jsonify({"error": "Trust not found."}), 404
+
+    payload = request.get_json(silent=True) or {}
+    purpose = str(payload.get("purpose", "")).strip()
+    notes = str(payload.get("notes", "")).strip()
+    try:
+        amount = float(payload.get("amount"))
+    except (TypeError, ValueError):
+        amount = 0
+
+    if not purpose or amount <= 0:
+        return jsonify({"error": "Purpose and a valid amount are required."}), 400
+
+    append_event(
+        {
+            "type": "portal_distribution_request",
+            "trust_id": trust_id,
+            "purpose": purpose,
+            "amount": amount,
+            "notes": notes,
+            "at": datetime.now(timezone.utc).isoformat(),
+        }
+    )
+    return jsonify(
+        {
+            "ok": True,
+            "message": "Request submitted to the trust officer queue for deed review.",
+        }
+    )
 
 
 @app.route("/trust/request", methods=["POST"])

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ trust.name }} — TONA Trust Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@560;600;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/desk.css') }}">
+</head>
+<body class="app-body" data-trust-id="{{ trust.id }}">
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Trust Desk navigation">
+      <a class="brand" href="{{ url_for('trust') }}">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>
+          <strong>TONA</strong>
+          <small>Trust Desk</small>
+        </span>
+      </a>
+      <nav class="side-nav">
+        <a href="{{ url_for('trust') }}">Portfolio</a>
+        <a class="is-active" href="{{ url_for('trust_workspace', trust_id=trust.id) }}">Workspace</a>
+        <a href="{{ url_for('trust_portal', trust_id=trust.id) }}">Beneficiary portal</a>
+        <a href="{{ url_for('trust_center') }}">Trust Center</a>
+      </nav>
+      <div class="side-foot">
+        <p class="officer-chip">Officer <strong>{{ trust.officer }}</strong></p>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow"><a href="{{ url_for('trust') }}">Portfolio</a> / Workspace</p>
+          <h1>{{ trust.name }}</h1>
+          <p class="top-sub">{{ trust.type }} · {{ trust.governing_law }} · Settlor {{ trust.settlor }}</p>
+        </div>
+        <div class="topbar-actions">
+          <a class="btn btn-ghost" href="{{ url_for('trust_portal', trust_id=trust.id) }}">Open portal view</a>
+          <button type="button" class="btn btn-primary" id="log-decision">Log decision</button>
+        </div>
+      </header>
+
+      <main class="page">
+        <section class="stat-row compact">
+          <article class="stat-card">
+            <p class="stat-label">Trust value</p>
+            <p class="stat-value">SGD {{ "{:,.0f}".format(trust.value_sgd) }}</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-label">Compliance</p>
+            <p class="stat-value">{{ trust.compliance_score }}%</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-label">Protector</p>
+            <p class="stat-value small">{{ trust.protector }}</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-label">Next due</p>
+            <p class="stat-value small">{{ trust.next_due }}</p>
+          </article>
+        </section>
+
+        <div class="tabs" role="tablist" aria-label="Trust sections">
+          <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="parties">Parties</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="assets">Assets</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="distributions">Distributions</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="compliance">Compliance</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="documents">Documents</button>
+        </div>
+
+        <section class="tab-panel is-active" id="panel-overview" role="tabpanel">
+          <div class="split-panels">
+            <article class="panel">
+              <div class="panel-head"><h2>Fiduciary snapshot</h2></div>
+              <ul class="focus-list">
+                <li>
+                  <strong>Authority</strong>
+                  <span>Act only within the trust deed, court order, or engagement terms.</span>
+                </li>
+                <li>
+                  <strong>Loyalty</strong>
+                  <span>Decisions for beneficiaries and trust purposes; conflicts disclosed or avoided.</span>
+                </li>
+                <li>
+                  <strong>Care</strong>
+                  <span>Professional standard of care under Singapore trust practice.</span>
+                </li>
+                <li>
+                  <strong>Accounting</strong>
+                  <span>Keep a clear trail of distributions, valuations, and material judgments.</span>
+                </li>
+              </ul>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><h2>Recent decisions</h2></div>
+              <ul class="timeline">
+                {% for item in trust.decisions %}
+                <li>
+                  <span class="timeline-date">{{ item.date }}</span>
+                  <div>
+                    <strong>{{ item.title }}</strong>
+                    <span class="muted">{{ item.actor }} · {{ item.note }}</span>
+                  </div>
+                </li>
+                {% endfor %}
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="panel-parties" role="tabpanel" hidden>
+          <div class="split-panels">
+            <article class="panel">
+              <div class="panel-head"><h2>Core parties</h2></div>
+              <dl class="detail-list">
+                <div><dt>Settlor</dt><dd>{{ trust.settlor }}</dd></div>
+                <div><dt>Trustee</dt><dd>TONA Trustees</dd></div>
+                <div><dt>Protector</dt><dd>{{ trust.protector }}</dd></div>
+                <div><dt>Officer</dt><dd>{{ trust.officer }}</dd></div>
+              </dl>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><h2>Beneficiaries</h2></div>
+              <ul class="people-list">
+                {% for person in trust.beneficiaries %}
+                <li>
+                  <strong>{{ person.name }}</strong>
+                  <span class="muted">{{ person.role }} · {{ person.status }}</span>
+                </li>
+                {% endfor %}
+              </ul>
+              <div class="panel-head tight"><h2>Advisors</h2></div>
+              <ul class="people-list">
+                {% for person in trust.advisors %}
+                <li>
+                  <strong>{{ person.name }}</strong>
+                  <span class="muted">{{ person.role }}</span>
+                </li>
+                {% endfor %}
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="panel-assets" role="tabpanel" hidden>
+          <article class="panel">
+            <div class="panel-head">
+              <h2>Asset register</h2>
+              <p>Segregated from TONA operating funds.</p>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Asset</th>
+                    <th>Class</th>
+                    <th>Custodian</th>
+                    <th>Value (SGD)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for asset in trust.assets %}
+                  <tr>
+                    <td>{{ asset.name }}</td>
+                    <td>{{ asset.class }}</td>
+                    <td>{{ asset.custodian }}</td>
+                    <td>{{ "{:,.0f}".format(asset.value) }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section class="tab-panel" id="panel-distributions" role="tabpanel" hidden>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Distributions</h2>
+                <p>Dual approval and purpose notes support fiduciary auditability.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="distribution-table">
+                <thead>
+                  <tr>
+                    <th>Beneficiary</th>
+                    <th>Purpose</th>
+                    <th>Amount</th>
+                    <th>Requested</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for dist in trust.distributions %}
+                  <tr data-dist-id="{{ dist.id }}">
+                    <td>{{ dist.beneficiary }}</td>
+                    <td>{{ dist.purpose }}</td>
+                    <td>SGD {{ "{:,.0f}".format(dist.amount) }}</td>
+                    <td>{{ dist.requested }}</td>
+                    <td>
+                      {% if dist.status == 'awaiting_approval' %}
+                      <span class="badge warn">Awaiting approval</span>
+                      {% elif dist.status == 'approved' %}
+                      <span class="badge info">Approved</span>
+                      {% else %}
+                      <span class="badge success">Paid</span>
+                      {% endif %}
+                    </td>
+                    <td class="actions">
+                      {% if dist.status == 'awaiting_approval' %}
+                      <button type="button" class="btn btn-primary btn-small" data-approve="{{ dist.id }}">Approve</button>
+                      {% else %}
+                      <span class="muted">—</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                  {% else %}
+                  <tr><td colspan="6" class="empty">No distributions recorded.</td></tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            <p class="form-status" id="approve-status" hidden></p>
+          </article>
+        </section>
+
+        <section class="tab-panel" id="panel-compliance" role="tabpanel" hidden>
+          <article class="panel">
+            <div class="panel-head"><h2>Compliance calendar</h2></div>
+            <ul class="queue-list">
+              {% for item in trust.compliance %}
+              <li>
+                <div>
+                  <strong>{{ item.item }}</strong>
+                  <span class="muted">Due {{ item.due }}</span>
+                </div>
+                {% if item.status == 'action_needed' %}
+                <span class="badge danger">Action needed</span>
+                {% elif item.status == 'in_progress' %}
+                <span class="badge warn">In progress</span>
+                {% elif item.status == 'clear' %}
+                <span class="badge success">Clear</span>
+                {% else %}
+                <span class="badge info">Scheduled</span>
+                {% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+          </article>
+        </section>
+
+        <section class="tab-panel" id="panel-documents" role="tabpanel" hidden>
+          <article class="panel">
+            <div class="panel-head"><h2>Document vault</h2></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Document</th>
+                    <th>Kind</th>
+                    <th>Updated</th>
+                    <th>Access</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for doc in trust.documents %}
+                  <tr>
+                    <td>{{ doc.name }}</td>
+                    <td>{{ doc.kind }}</td>
+                    <td>{{ doc.updated }}</td>
+                    <td><span class="badge info">{{ doc.access }}</span></td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal" id="decision-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="decision-title">
+      <h2 id="decision-title">Log fiduciary decision</h2>
+      <form id="decision-form">
+        <label>
+          Title
+          <input name="title" required placeholder="e.g. Approved housing distribution">
+        </label>
+        <label>
+          Note
+          <textarea name="note" rows="4" required placeholder="Authority relied on, approvals obtained, conflicts considered"></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save to audit trail</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/desk.js') }}"></script>
+</body>
+</html>

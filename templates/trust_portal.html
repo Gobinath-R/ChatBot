@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beneficiary portal — {{ trust.short_name }} · TONA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@560;600;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/desk.css') }}">
+</head>
+<body class="app-body portal-body" data-trust-id="{{ trust.id }}">
+  <header class="portal-header">
+    <div class="shell portal-header-inner">
+      <a class="brand brand-light" href="{{ url_for('trust') }}">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>
+          <strong>TONA</strong>
+          <small>Beneficiary portal</small>
+        </span>
+      </a>
+      <nav class="portal-nav">
+        <a href="{{ url_for('trust_workspace', trust_id=trust.id) }}">Officer workspace</a>
+        <a href="{{ url_for('trust') }}">Trust Desk</a>
+        <a href="{{ url_for('trust_center') }}">Trust Center</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell portal-main">
+    <section class="portal-hero">
+      <p class="eyebrow">Authorized view</p>
+      <h1>{{ trust.name }}</h1>
+      <p class="supporting">
+        You are viewing only what your role permits — balances, released notices, and request status.
+        Sensitive compliance files stay with the trustee.
+      </p>
+    </section>
+
+    <section class="stat-row compact">
+      <article class="stat-card">
+        <p class="stat-label">Reported trust value</p>
+        <p class="stat-value">SGD {{ "{:,.0f}".format(trust.portal.reported_value) }}</p>
+      </article>
+      <article class="stat-card warn">
+        <p class="stat-label">Open notices</p>
+        <p class="stat-value">{{ trust.portal.notices|length }}</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Open requests</p>
+        <p class="stat-value">{{ trust.portal.open_requests }}</p>
+      </article>
+    </section>
+
+    <div class="split-panels">
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Notices &amp; statements</h2>
+        </div>
+        <ul class="queue-list">
+          {% for notice in trust.portal.notices %}
+          <li>
+            <div>
+              <strong>{{ notice.title }}</strong>
+              <span class="muted">{{ notice.date }}</span>
+            </div>
+            <button type="button" class="btn btn-ghost btn-small">{{ notice.action }}</button>
+          </li>
+          {% endfor %}
+        </ul>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Request a distribution</h2>
+          <p>Requests are reviewed by TONA against the trust deed.</p>
+        </div>
+        <form class="portal-form" id="portal-request-form">
+          <label>
+            Purpose
+            <input name="purpose" required autocomplete="off">
+          </label>
+          <p class="field-hint">Example: education fees, medical support, housing</p>
+          <label>
+            Amount (SGD)
+            <input name="amount" type="number" min="1" step="1" required autocomplete="off">
+          </label>
+          <label>
+            Notes for the trustee
+            <textarea name="notes" rows="4"></textarea>
+          </label>
+          <p class="field-hint">Add context the officer should consider under the deed.</p>
+          <button type="submit" class="btn btn-primary">Submit request</button>
+          <p class="form-status" id="portal-status" hidden></p>
+        </form>
+      </article>
+    </div>
+  </main>
+  <script src="{{ url_for('static', filename='js/desk.js') }}"></script>
+</body>
+</html>

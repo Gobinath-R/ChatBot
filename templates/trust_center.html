@@ -15,11 +15,12 @@
 
   <header class="site-header" data-reveal>
     <div class="shell header-inner">
-      <a class="brand" href="{{ url_for('trust') }}" aria-label="TONA Trust Center home">
+      <a class="brand" href="{{ url_for('trust_center') }}" aria-label="TONA Trust Center home">
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-word">TONA</span>
       </a>
       <nav class="primary-nav" aria-label="Trust Center">
+        <a href="{{ url_for('trust') }}">Trust Desk</a>
         <a href="#fiduciary">Fiduciary</a>
         <a href="#regulation">Regulation</a>
         <a href="#compliance">Compliance</a>
@@ -32,6 +33,7 @@
       </button>
     </div>
     <nav id="mobile-nav" class="mobile-nav" hidden>
+      <a href="{{ url_for('trust') }}">Trust Desk</a>
       <a href="#fiduciary">Fiduciary</a>
       <a href="#regulation">Regulation</a>
       <a href="#compliance">Compliance</a>
@@ -403,7 +405,7 @@
         <p class="footer-tag">Trustee services · Trust you can inspect</p>
       </div>
       <div class="footer-links">
-        <a href="#fiduciary">Standards</a>
+        <a href="{{ url_for('trust') }}">Trust Desk</a>
         <a href="#request">Request access</a>
         <a href="{{ url_for('home') }}">Assistant</a>
       </div>

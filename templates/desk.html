@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trust Desk — TONA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@560;600;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/desk.css') }}">
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Trust Desk navigation">
+      <a class="brand" href="{{ url_for('trust') }}">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>
+          <strong>TONA</strong>
+          <small>Trust Desk</small>
+        </span>
+      </a>
+      <nav class="side-nav">
+        <a class="is-active" href="{{ url_for('trust') }}">Portfolio</a>
+        <a href="{{ url_for('trust_workspace', trust_id='chen-dynasty') }}">Approvals</a>
+        <a href="{{ url_for('trust_portal', trust_id='chen-dynasty') }}">Beneficiary portal</a>
+        <a href="{{ url_for('trust_center') }}">Trust Center</a>
+      </nav>
+      <div class="side-foot">
+        <p class="officer-chip">Signed in as <strong>A. Lim</strong></p>
+        <p class="side-note">Illustrative Singapore trust book</p>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Morning desk</p>
+          <h1>Trust portfolio</h1>
+        </div>
+        <div class="topbar-actions">
+          <label class="search-field">
+            <span class="sr-only">Search trusts</span>
+            <input id="trust-search" type="search" placeholder="Search trusts, settlors, officers">
+          </label>
+          <a class="btn btn-ghost" href="{{ url_for('trust_center') }}">Public Trust Center</a>
+        </div>
+      </header>
+
+      <main id="main" class="page">
+        <section class="stat-row" aria-label="Portfolio summary">
+          <article class="stat-card">
+            <p class="stat-label">Active trusts</p>
+            <p class="stat-value">{{ stats.trust_count }}</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-label">Assets under administration</p>
+            <p class="stat-value">SGD {{ "{:,.0f}".format(stats.aum_sgd) }}</p>
+          </article>
+          <article class="stat-card warn">
+            <p class="stat-label">Awaiting dual approval</p>
+            <p class="stat-value">{{ stats.awaiting_approval }}</p>
+          </article>
+          <article class="stat-card danger">
+            <p class="stat-label">Action needed</p>
+            <p class="stat-value">{{ stats.action_needed }}</p>
+          </article>
+          <article class="stat-card success">
+            <p class="stat-label">Avg compliance</p>
+            <p class="stat-value">{{ stats.compliance_avg }}%</p>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Book of trusts</h2>
+              <p>Role-based administration view for TONA trust officers.</p>
+            </div>
+            <div class="filters" role="group" aria-label="Filter trusts">
+              <button type="button" class="chip is-active" data-filter="all">All</button>
+              <button type="button" class="chip" data-filter="approval">Approvals</button>
+              <button type="button" class="chip" data-filter="action_needed">Action needed</button>
+              <button type="button" class="chip" data-filter="in_review">In review</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table" id="trust-table">
+              <thead>
+                <tr>
+                  <th>Trust</th>
+                  <th>Officer</th>
+                  <th>AUM</th>
+                  <th>Compliance</th>
+                  <th>Next action</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for trust in trusts %}
+                <tr data-attention="{{ trust.attention }}" data-search="{{ (trust.name ~ ' ' ~ trust.settlor ~ ' ' ~ trust.officer)|lower }}">
+                  <td>
+                    <a class="trust-link" href="{{ url_for('trust_workspace', trust_id=trust.id) }}">{{ trust.name }}</a>
+                    <span class="muted">{{ trust.type }} · {{ trust.jurisdiction }}</span>
+                  </td>
+                  <td>{{ trust.officer }}</td>
+                  <td>SGD {{ "{:,.0f}".format(trust.value_sgd) }}</td>
+                  <td>
+                    <div class="meter" aria-label="Compliance {{ trust.compliance_score }} percent">
+                      <span style="width: {{ trust.compliance_score }}%"></span>
+                    </div>
+                    <span class="meter-label">{{ trust.compliance_score }}%</span>
+                  </td>
+                  <td>
+                    <strong>{{ trust.next_action }}</strong>
+                    <span class="muted">Due {{ trust.next_due }}</span>
+                  </td>
+                  <td>
+                    {% if trust.attention == 'approval' %}
+                    <span class="badge warn">Awaiting approval</span>
+                    {% elif trust.attention == 'action_needed' %}
+                    <span class="badge danger">Action needed</span>
+                    {% elif trust.attention == 'in_review' %}
+                    <span class="badge info">In review</span>
+                    {% else %}
+                    <span class="badge success">On track</span>
+                    {% endif %}
+                  </td>
+                  <td class="actions">
+                    <a class="text-link" href="{{ url_for('trust_workspace', trust_id=trust.id) }}">Open</a>
+                    <a class="text-link" href="{{ url_for('trust_portal', trust_id=trust.id) }}">Portal</a>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="split-panels">
+          <article class="panel">
+            <div class="panel-head">
+              <h2>Distribution queue</h2>
+            </div>
+            <ul class="queue-list">
+              {% for item in distribution_queue %}
+              <li>
+                <div>
+                  <strong>{{ item.beneficiary }}</strong>
+                  <span class="muted">{{ item.trust_name }} · {{ item.purpose }}</span>
+                </div>
+                <div class="queue-meta">
+                  <span>SGD {{ "{:,.0f}".format(item.amount) }}</span>
+                  {% if item.status == 'awaiting_approval' %}
+                  <a class="btn btn-primary btn-small" href="{{ url_for('trust_workspace', trust_id=item.trust_id) }}#distributions">Review</a>
+                  {% else %}
+                  <span class="badge success">{{ item.status|replace('_', ' ')|title }}</span>
+                  {% endif %}
+                </div>
+              </li>
+              {% else %}
+              <li class="empty">No distributions in queue.</li>
+              {% endfor %}
+            </ul>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h2>Singapore compliance focus</h2>
+            </div>
+            <ul class="focus-list">
+              <li>
+                <strong>Trustees Act duty of care</strong>
+                <span>Reasonable care and skill for professional trustees; document judgments.</span>
+              </li>
+              <li>
+                <strong>MAS AML / CFT posture</strong>
+                <span>KYC, source of funds/wealth, sanctions screening, ongoing monitoring.</span>
+              </li>
+              <li>
+                <strong>Segregated client assets</strong>
+                <span>Trust property held apart from TONA operating funds.</span>
+              </li>
+              <li>
+                <strong>Protector / reserved powers</strong>
+                <span>Capture vetoes, consents, and authority limits from the deed.</span>
+              </li>
+            </ul>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/desk.js') }}"></script>
+</body>
+</html>

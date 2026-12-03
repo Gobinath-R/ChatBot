@@ -4,5 +4,6 @@ __pycache__/
 venv/
 env/
 data/trust_requests.jsonl
+data/trust_events.jsonl
 *.db
 .DS_Store
