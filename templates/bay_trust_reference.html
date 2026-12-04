@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bay Trust — TONA reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/bay_reference.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="{{ url_for('trust') }}">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-word">TONA</span>
+      </a>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ url_for('trust') }}">Trusts</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Bay Trust</span>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="ghost-btn">Search</button>
+      <button type="button" class="ghost-btn">Log out</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="rail" aria-label="Primary">
+      <a class="rail-item is-active" href="{{ url_for('trust') }}" title="Trusts">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11h8M8 15h5M7 7h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm3-3h4l1 3H9l1-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Trusts</span>
+      </a>
+      <a class="rail-item" href="{{ url_for('trust_center') }}" title="Trust Center">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V7l-8-4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <span>Trust</span>
+      </a>
+      <div class="rail-spacer"></div>
+      <button type="button" class="rail-avatar" title="Signed in as N">N</button>
+    </aside>
+
+    <main id="main" class="main">
+      <section class="page-hero">
+        <div class="hero-copy">
+          <p class="kicker">Trust workspace</p>
+          <div class="title-row">
+            <h1>Bay Trust</h1>
+            <span class="status-pill terminated">Terminated</span>
+            <span class="status-pill risk-low">Risk: Low</span>
+          </div>
+          <p class="subtitle">
+            Trustee: <strong>Alden Trust Company Pte. Ltd.</strong>
+            <span class="dot">·</span>
+            Proper law: <strong>Guernsey</strong>
+            <span class="dot">·</span>
+            Established <strong>30 Jan 2012</strong>
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-ghost" aria-label="Edit trust">Edit</button>
+          <button type="button" class="btn btn-ghost">Export pack</button>
+          <button type="button" class="btn btn-primary">Open structure</button>
+        </div>
+      </section>
+
+      <section class="signal-row" aria-label="Trust signals">
+        <article class="signal">
+          <p class="signal-label">Lifecycle</p>
+          <p class="signal-value">Terminated</p>
+          <p class="signal-note">No new mandates or distributions should be booked.</p>
+        </article>
+        <article class="signal">
+          <p class="signal-label">Relation team</p>
+          <p class="signal-value">Amina Rahman</p>
+          <p class="signal-note">Manager: David Lim</p>
+        </article>
+        <article class="signal">
+          <p class="signal-label">Next useful action</p>
+          <p class="signal-value">Archive readiness</p>
+          <p class="signal-note">Confirm final accounting + document lock.</p>
+        </article>
+        <article class="signal">
+          <p class="signal-label">Structure</p>
+          <p class="signal-value">Incomplete</p>
+          <p class="signal-note">Parties/assets chart not drawn yet.</p>
+        </article>
+      </section>
+
+      <nav class="tabs" aria-label="Bay Trust sections">
+        <button type="button" class="tab is-active" data-tab="overview">Overview</button>
+        <button type="button" class="tab" data-tab="parties">Related parties</button>
+        <button type="button" class="tab" data-tab="assets">Assets</button>
+        <button type="button" class="tab" data-tab="mandates">Mandate reviews</button>
+        <button type="button" class="tab" data-tab="contacts">Contacts</button>
+      </nav>
+
+      <section class="tab-panel is-active" id="panel-overview" data-panel="overview">
+        <div class="overview-grid">
+          <article class="panel">
+            <header class="panel-head">
+              <h2>Core particulars</h2>
+              <p>Stable identity fields for this trust record.</p>
+            </header>
+            <dl class="facts">
+              <div>
+                <dt>Trust status</dt>
+                <dd><span class="inline-pill terminated">Terminated</span></dd>
+              </div>
+              <div>
+                <dt>Proper law</dt>
+                <dd>Guernsey</dd>
+              </div>
+              <div>
+                <dt>Date of establishment</dt>
+                <dd>30 Jan 2012</dd>
+              </div>
+              <div>
+                <dt>Risk rating</dt>
+                <dd><span class="inline-pill risk-low">Low</span></dd>
+              </div>
+              <div>
+                <dt>Relation officer</dt>
+                <dd>Amina Rahman</dd>
+              </div>
+              <div>
+                <dt>Relation manager</dt>
+                <dd>David Lim</dd>
+              </div>
+              <div class="span-2">
+                <dt>Remark</dt>
+                <dd class="empty">No remark recorded. Add wind-down notes or final filing references here.</dd>
+              </div>
+            </dl>
+          </article>
+
+          <aside class="panel side-panel">
+            <header class="panel-head">
+              <h2>Operating guidance</h2>
+              <p>Because status is terminated.</p>
+            </header>
+            <ul class="guidance">
+              <li>
+                <strong>Freeze booking</strong>
+                <span>Block new distributions unless a specific deed/court basis exists.</span>
+              </li>
+              <li>
+                <strong>Close loops</strong>
+                <span>Finish mandate review evidence and final accounting pack.</span>
+              </li>
+              <li>
+                <strong>Preserve audit trail</strong>
+                <span>Lock key documents and keep officer/manager attribution visible.</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+
+        <article class="panel structure-panel">
+          <header class="panel-head row">
+            <div>
+              <h2>Structure chart</h2>
+              <p>Visual map of trustee, parties, and asset groups.</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-small">Add party</button>
+          </header>
+
+          <div class="structure-chart" aria-label="Trust structure">
+            <div class="node trustee">
+              <span class="node-kicker">Trustee</span>
+              <strong>Alden Trust Company Pte. Ltd.</strong>
+              <span class="node-meta">Singapore entity</span>
+            </div>
+            <div class="structure-branches">
+              <div class="branch">
+                <div class="node muted">
+                  <span class="node-kicker">Related parties</span>
+                  <strong>Not drawn yet</strong>
+                  <span class="node-meta">Settlor / beneficiaries / protector</span>
+                  <button type="button" class="text-action">Add related party</button>
+                </div>
+              </div>
+              <div class="branch">
+                <div class="node muted">
+                  <span class="node-kicker">Assets</span>
+                  <strong>Not drawn yet</strong>
+                  <span class="node-meta">Cash, investments, property</span>
+                  <button type="button" class="text-action">Add asset</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="tab-panel" id="panel-parties" data-panel="parties" hidden>
+        <article class="panel">
+          <header class="panel-head row">
+            <div>
+              <h2>Related parties</h2>
+              <p>Role-based list with access and KYC state.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-small">Add party</button>
+          </header>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Role</th>
+                  <th>KYC</th>
+                  <th>Access</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="4" class="empty-row">No related parties recorded yet. This is why the structure chart is empty.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="tab-panel" id="panel-assets" data-panel="assets" hidden>
+        <article class="panel">
+          <header class="panel-head row">
+            <div>
+              <h2>Assets</h2>
+              <p>Segregated holdings linked to this trust.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-small">Add asset</button>
+          </header>
+          <div class="empty-state">
+            <p>No assets drawn yet.</p>
+            <p class="muted">For a terminated trust, load the final asset register even if values are zeroed or transferred out.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="tab-panel" id="panel-mandates" data-panel="mandates" hidden>
+        <article class="panel">
+          <header class="panel-head">
+            <h2>Mandate reviews</h2>
+            <p>Periodic investment / administration mandate checks.</p>
+          </header>
+          <div class="empty-state">
+            <p>No mandate reviews listed.</p>
+            <p class="muted">Use this tab for review date, reviewer, outcome, and next due date.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="tab-panel" id="panel-contacts" data-panel="contacts" hidden>
+        <article class="panel">
+          <header class="panel-head">
+            <h2>Contacts</h2>
+            <p>Operational contacts outside the formal party roles.</p>
+          </header>
+          <div class="empty-state">
+            <p>No contacts recorded.</p>
+            <p class="muted">Counsel, bankers, and advisors can live here without changing legal party roles.</p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/bay_reference.js') }}"></script>
+</body>
+</html>
