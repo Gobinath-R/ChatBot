@@ -52,6 +52,11 @@ def trust_center():
     return render_template("trust_center.html")
 
 
+@app.route("/trust/reference/bay-trust")
+def bay_trust_reference():
+    return render_template("bay_trust_reference.html")
+
+
 @app.route("/trust/<trust_id>")
 def trust_workspace(trust_id):
     trust = get_trust(trust_id)
